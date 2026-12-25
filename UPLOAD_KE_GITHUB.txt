@@ -1,0 +1,15 @@
+PANDUAN SINGKAT — MENYIAPKAN REPOSITORY GITHUB
+
+File ZIP ini adalah source project. File JAR mod belum dibuat karena GitHub belum mengizinkan integrasi menulis langsung ke repository.
+
+Langkah umumnya:
+1. Ekstrak ZIP ini di perangkat atau komputer.
+2. Buka repository https://github.com/Luzoree/ZeroEntityTick
+3. Pilih Add file > Upload files.
+4. Unggah isi folder ZeroEntityTick (bukan file ZIP-nya). Pastikan folder .github ikut terunggah.
+5. Commit perubahan ke branch main.
+6. Buka tab Actions dan jalankan/lihat workflow "Build ZeroEntityTick".
+7. Setelah build berhasil, buka run workflow tersebut, lalu unduh artifact "ZeroEntityTick-Fabric-1.20.1".
+8. Di PojavLauncher, pasang file JAR hasil build ke folder mods untuk profil Fabric 1.20.1.
+
+Catatan: jika GitHub versi ponsel tidak memungkinkan unggah banyak file/folder sekaligus, jangan menebak atau mengubah nama file. Minta panduan satu langkah demi satu langkah.

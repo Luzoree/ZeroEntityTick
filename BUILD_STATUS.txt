@@ -1,0 +1,17 @@
+BUILD STATUS
+
+Deliverable: complete Fabric 1.20.1 source project.
+
+Checks completed in this environment:
+- fabric.mod.json parses as valid JSON.
+- zeroentitytick.mixins.json parses as valid JSON.
+- Every mixin named in the mixin config has a matching Java source file.
+- Target method names/signatures were cross-checked against Yarn 1.20.1+build.10 documentation.
+
+Not completed here:
+- Gradle compilation and in-game launch test. This environment does not have Gradle installed and cannot reach the Gradle distribution server, so no JAR has been produced or claimed as tested.
+
+Next build:
+- Upload the project files to the GitHub repository.
+- GitHub Actions will run Gradle 8.6 with Java 17 and publish the built JAR as a workflow artifact.
+- Test in PojavLauncher with Minecraft 1.20.1 + Fabric before relying on it in a world.
