@@ -27,7 +27,7 @@ jobs:
           gradle-version: '8.6'
 
       - name: Build ZeroEntityTick
-        run: gradle build
+        run: ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
