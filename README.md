@@ -1,50 +1,35 @@
 # ZeroEntityTick
 
-A deliberately aggressive performance mod for **Minecraft Java 1.20.1 + Fabric**. The default preset prioritizes reducing entity and visual workload over normal gameplay.
+A deliberately aggressive FPS mod for Minecraft Java 1.20.1 + Fabric, made by Luzoree. No Vulkan is used or required.
 
-## Default max-FPS preset
+## In-game settings
 
-| Setting | Default | Effect |
-|---|---:|---|
-| `disableMobTicks` | `true` | Cancels `MobEntity.tick()`. Mobs stop their normal ticking, including AI updates. |
-| `hideNonPlayerEntities` | `true` | Skips rendering non-player entities through the vanilla entity dispatcher. Player models remain visible. |
-| `disableParticles` | `true` | Cancels standard particle submissions through `ParticleManager.addParticle`. |
-| `disableWeatherVisuals` | `true` | Cancels the vanilla world weather rendering pass (rain/snow visuals). |
-
-## Important limitations
-
-- This does **not** remove entities from the world or stop the server from storing/iterating every entity. It cancels the normal tick method for `MobEntity` instances and skips their standard rendering path.
-- Frozen mobs do not naturally move, attack, age, despawn, or update normally. This may break mob farms, NPCs, pets, pathfinding-dependent mechanics, and other gameplay.
-- In multiplayer, mob ticking is affected only where the mod is installed. The client-side visual options affect the local client.
-- Hiding non-player entities also hides dropped items, arrows, item frames, boats, minecarts and XP orbs if they use the vanilla entity dispatcher. They still exist and may remain collidable or interactable.
-- Weather rendering is disabled locally; this does **not** change the server's weather state or gameplay mechanics.
-- Third-party mods may use custom entity renderers, particles, or weather effects that bypass these vanilla hooks.
-- No fixed FPS increase is guaranteed. Results depend on the device, world, render distance, other mods, and which workload is the bottleneck.
-
-## Configuration
-
-Launch the game once with the mod installed. It creates:
+Open **Options** and press **ZeroEntityTick**. Each setting has an ON/OFF button and is saved immediately to:
 
 `config/zeroentitytick.properties`
 
-Change values to `true` or `false`, save the file, and fully restart Minecraft. No Cloth Config, Mod Menu, Fabric API, or other runtime mod dependency is required.
+| Setting | Default | Effect |
+|---|---:|---|
+| `disableParticles` | `true` | Prevents standard Minecraft particles from being added. |
+| `disableWeatherVisuals` | `true` | Skips the vanilla rain/snow rendering pass; it does not change actual weather state. |
+| `disableMobTicks` | `true` | Cancels `MobEntity.tick()`, including normal mob AI/ticking. |
+| `disableNonPlayerEntityTicks` | `true` | Skips ticking for all non-player entities on client and logical/server worlds where the mod is installed. |
+| `hideNonPlayerEntities` | `true` | Skips vanilla rendering for non-player entities. |
 
-## Build
+## Important gameplay effects and limitations
 
-Requirements: JDK 17 and Gradle 8.6. Run:
-
-```bash
-gradle build
-```
-
-The compiled mod will be in `build/libs/`.
+- This is an aggressive performance preset, not a normal survival-friendly configuration.
+- Stopping non-player entity ticks freezes mobs, dropped items, arrows/projectiles, XP orbs, vehicles, and other non-player entities. Some may stop moving, despawning, animating, or updating. Turn this setting OFF if gameplay interactions break.
+- The mob tick switch remains separate, so mobs can stay frozen even after the all-non-player-entity switch is turned OFF.
+- Hiding non-player entities also hides dropped items, arrows, item frames, boats, minecarts, and XP orbs when they use the vanilla entity dispatcher.
+- Weather rendering and particles are client-side visual optimizations. The mod does not alter the server weather state.
+- On a multiplayer server, server-side entity ticking is only affected if the mod is installed on that server. The client-side setting still stops client-world entity updates and rendering locally.
+- Third-party mods can use custom renderers, particles, or ticking paths that bypass vanilla hooks.
+- No fixed FPS increase is guaranteed. Gains depend on the device, world, render distance, and bottleneck.
 
 ## Target versions
 
 - Minecraft: 1.20.1
-- Yarn: 1.20.1+build.10
-- Fabric Loader: 0.15.11
+- Fabric Loader: 0.15.11 or newer
 - Java: 17
-- Fabric Loom: 1.6.12
-
-Compile and test in the target Minecraft/Pojav setup before relying on it in a world.
+- No Vulkan dependency
