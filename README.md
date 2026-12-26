@@ -1,24 +1,25 @@
 # ZeroEntityTick
 
-A deliberately aggressive performance mod for **Minecraft Java 1.20.1 + Fabric**. The defaults prioritize reducing visual and mob workload over normal gameplay.
+A deliberately aggressive performance mod for **Minecraft Java 1.20.1 + Fabric**. The default preset prioritizes reducing entity and visual workload over normal gameplay.
 
 ## Default max-FPS preset
 
 | Setting | Default | Effect |
 |---|---:|---|
-| `disableMobAI` | `true` | Cancels the `MobEntity` AI/goal update routine. |
-| `freezeMobTicks` | `true` | Cancels `MobEntity.tick()`; mobs stop moving/updating and remain loaded. |
-| `hideNonPlayerEntities` | `true` | Skips rendering non-player entities, including mobs, dropped items, projectiles and XP orbs. Player models are preserved. |
-| `disableParticles` | `true` | Cancels particle submissions through the client world renderer. |
-| `disableWeather` | `true` | Hides client rain/thunder visuals and rain splashes. In singleplayer or on a server that has this mod installed, also keeps server weather clear. |
+| `disableMobTicks` | `true` | Cancels `MobEntity.tick()`. Mobs stop their normal ticking, including AI updates. |
+| `hideNonPlayerEntities` | `true` | Skips rendering non-player entities through the vanilla entity dispatcher. Player models remain visible. |
+| `disableParticles` | `true` | Cancels standard particle submissions through `ParticleManager.addParticle`. |
+| `disableWeatherVisuals` | `true` | Cancels the vanilla world weather rendering pass (rain/snow visuals). |
 
 ## Important limitations
 
-- This does **not** remove entities from the world or stop the server from storing/iterating every entity. It suppresses the mob tick method and client rendering work. It cannot guarantee that every third-party mod's custom entity renderer or particle path uses the same hooks.
-- Frozen mobs do not naturally move, attack, age, despawn, or update normally. This may break mob farms, NPCs, pets, pathfinding-dependent mechanics, and other gameplay. Turn `freezeMobTicks` off if the world behaves incorrectly.
-- In multiplayer, a client-only installation can hide weather locally, but cannot change weather mechanics on the remote server. The server-weather hook only applies when the mod is installed on that server (including an integrated singleplayer server).
-- Hiding entities also hides dropped items, arrows, item frames, boats, minecarts and XP orbs if they are rendered through the standard entity dispatcher. They still exist and may still be collidable or interactable.
-- This mod intentionally does not promise a fixed FPS increase. The result depends on the device, world, render distance, other mods, and whether entities/particles/weather were actually a bottleneck.
+- This does **not** remove entities from the world or stop the server from storing/iterating every entity. It cancels the normal tick method for `MobEntity` instances and skips their standard rendering path.
+- Frozen mobs do not naturally move, attack, age, despawn, or update normally. This may break mob farms, NPCs, pets, pathfinding-dependent mechanics, and other gameplay.
+- In multiplayer, mob ticking is affected only where the mod is installed. The client-side visual options affect the local client.
+- Hiding non-player entities also hides dropped items, arrows, item frames, boats, minecarts and XP orbs if they use the vanilla entity dispatcher. They still exist and may remain collidable or interactable.
+- Weather rendering is disabled locally; this does **not** change the server's weather state or gameplay mechanics.
+- Third-party mods may use custom entity renderers, particles, or weather effects that bypass these vanilla hooks.
+- No fixed FPS increase is guaranteed. Results depend on the device, world, render distance, other mods, and which workload is the bottleneck.
 
 ## Configuration
 
@@ -46,4 +47,4 @@ The compiled mod will be in `build/libs/`.
 - Java: 17
 - Fabric Loom: 1.6.12
 
-This source project should be compiled and tested in the target Minecraft/Pojav setup before being treated as a release build.
+Compile and test in the target Minecraft/Pojav setup before relying on it in a world.
