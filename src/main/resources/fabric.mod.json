@@ -3,9 +3,10 @@
   "id": "zeroentitytick",
   "version": "${version}",
   "name": "ZeroEntityTick",
-  "description": "Aggressive entity, particle, and weather workload reduction for Minecraft 1.20.1.",
+  "description": "Aggressive FPS optimization with in-game ON/OFF settings for mobs, entities, particles, and weather.",
   "authors": ["Luzoree"],
   "license": "MIT",
+  "icon": "assets/zeroentitytick/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.luzoree.zeroentitytick.ZeroEntityTick"]
